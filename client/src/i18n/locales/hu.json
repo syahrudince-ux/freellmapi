@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Szünetel eddig: {time}",
     "keyPaused": "Szünetel (ingyenes limit)",
     "groupPaused": "{count} szünetel"
+  },
+  "speech": {
+    "tryHeading": "Kipróbálás",
+    "tryHint": "Válassz hangot, írj be egy mondatot, és hallgasd meg, mit ad vissza a /v1/audio/speech.",
+    "voice": "Hang",
+    "defaultVoice": "Szolgáltató alapértelmezése",
+    "samplePlaceholder": "Szia! Így szólok.",
+    "generate": "Beszéd létrehozása",
+    "generating": "Létrehozás…"
   }
 }

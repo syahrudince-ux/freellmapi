@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "暫停至 {time}",
     "keyPaused": "因免費額度暫停",
     "groupPaused": "{count} 個已暫停"
+  },
+  "speech": {
+    "tryHeading": "試試看",
+    "tryHint": "選擇一個聲音，輸入一句話，聽聽 /v1/audio/speech 回傳的效果。",
+    "voice": "聲音",
+    "defaultVoice": "供應商預設",
+    "samplePlaceholder": "你好！這就是我的聲音。",
+    "generate": "產生語音",
+    "generating": "正在產生…"
   }
 }

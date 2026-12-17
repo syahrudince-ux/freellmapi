@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} အထိ ရပ်ထားသည်",
     "keyPaused": "အခမဲ့ကန့်သတ်ချက်ကြောင့် ရပ်ထားသည်",
     "groupPaused": "{count} ခု ရပ်ထားသည်"
+  },
+  "speech": {
+    "tryHeading": "စမ်းကြည့်ပါ",
+    "tryHint": "အသံတစ်ခုရွေးပြီး စာကြောင်းတစ်ကြောင်းရိုက်ကာ /v1/audio/speech ပြန်ပေးသည်ကို နားထောင်ပါ။",
+    "voice": "အသံ",
+    "defaultVoice": "ပံ့ပိုးသူ၏ မူလ",
+    "samplePlaceholder": "မင်္ဂလာပါ! ကျွန်ုပ်၏အသံ ဒီလိုပါ။",
+    "generate": "အသံထုတ်ပါ",
+    "generating": "ထုတ်နေသည်…"
   }
 }

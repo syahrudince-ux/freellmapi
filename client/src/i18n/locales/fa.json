@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "متوقف تا {time}",
     "keyPaused": "متوقف به دلیل محدودیت رایگان",
     "groupPaused": "{count} متوقف"
+  },
+  "speech": {
+    "tryHeading": "امتحان کنید",
+    "tryHint": "یک صدا انتخاب کنید، یک جمله بنویسید و پاسخ /v1/audio/speech را بشنوید.",
+    "voice": "صدا",
+    "defaultVoice": "پیش‌فرض ارائه‌دهنده",
+    "samplePlaceholder": "سلام! صدای من این‌طور است.",
+    "generate": "ساخت گفتار",
+    "generating": "در حال ساخت…"
   }
 }

@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} දක්වා නවතා ඇත",
     "keyPaused": "නොමිලේ සීමාවෙන් නවතා ඇත",
     "groupPaused": "{count} නවතා ඇත"
+  },
+  "speech": {
+    "tryHeading": "උත්සාහ කරන්න",
+    "tryHint": "හඬක් තෝරා, පේළියක් ටයිප් කර, /v1/audio/speech ලබා දෙන දේ අසන්න.",
+    "voice": "හඬ",
+    "defaultVoice": "සපයන්නාගේ පෙරනිමිය",
+    "samplePlaceholder": "ආයුබෝවන්! මගේ හඬ මෙහෙමයි.",
+    "generate": "කථනය සාදන්න",
+    "generating": "සාදමින්…"
   }
 }

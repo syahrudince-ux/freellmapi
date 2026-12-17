@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Dijeda hingga {time}",
     "keyPaused": "Dijeda karena batas gratis",
     "groupPaused": "{count} dijeda"
+  },
+  "speech": {
+    "tryHeading": "Coba",
+    "tryHint": "Pilih suara, ketik satu kalimat, dan dengarkan hasil dari /v1/audio/speech.",
+    "voice": "Suara",
+    "defaultVoice": "Bawaan penyedia",
+    "samplePlaceholder": "Halo! Beginilah suaraku.",
+    "generate": "Buat suara",
+    "generating": "Membuat…"
   }
 }

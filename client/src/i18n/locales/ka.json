@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "შეჩერებულია {time}-მდე",
     "keyPaused": "შეჩერებულია ლიმიტის გამო",
     "groupPaused": "{count} შეჩერებული"
+  },
+  "speech": {
+    "tryHeading": "სცადეთ",
+    "tryHint": "აირჩიეთ ხმა, ჩაწერეთ წინადადება და მოუსმინეთ, რას აბრუნებს /v1/audio/speech.",
+    "voice": "ხმა",
+    "defaultVoice": "მომწოდებლის ნაგულისხმევი",
+    "samplePlaceholder": "გამარჯობა! ასე ჟღერს ჩემი ხმა.",
+    "generate": "მეტყველების შექმნა",
+    "generating": "იქმნება…"
   }
 }

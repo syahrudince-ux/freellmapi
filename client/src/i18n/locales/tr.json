@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} saatine kadar duraklatıldı",
     "keyPaused": "Ücretsiz limit nedeniyle duraklatıldı",
     "groupPaused": "{count} duraklatıldı"
+  },
+  "speech": {
+    "tryHeading": "Dene",
+    "tryHint": "Bir ses seçin, bir cümle yazın ve /v1/audio/speech yanıtını dinleyin.",
+    "voice": "Ses",
+    "defaultVoice": "Sağlayıcı varsayılanı",
+    "samplePlaceholder": "Merhaba! Sesim böyle.",
+    "generate": "Konuşma oluştur",
+    "generating": "Oluşturuluyor…"
   }
 }

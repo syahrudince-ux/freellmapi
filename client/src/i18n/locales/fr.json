@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "En pause jusqu'à {time}",
     "keyPaused": "En pause (limites gratuites)",
     "groupPaused": "{count} en pause"
+  },
+  "speech": {
+    "tryHeading": "Essayer",
+    "tryHint": "Choisissez une voix, saisissez une phrase et écoutez ce que renvoie /v1/audio/speech.",
+    "voice": "Voix",
+    "defaultVoice": "Par défaut du fournisseur",
+    "samplePlaceholder": "Bonjour ! Voici ma voix.",
+    "generate": "Générer la voix",
+    "generating": "Génération…"
   }
 }

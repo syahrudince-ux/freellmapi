@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Kwụsịrị ruo {time}",
     "keyPaused": "Kwụsịrị n'ihi oke n'efu",
     "groupPaused": "{count} kwụsịrị"
+  },
+  "speech": {
+    "tryHeading": "Nwalee",
+    "tryHint": "Họrọ olu, dee ahịrịokwu, ma gee ntị n’ihe /v1/audio/speech na-eweghachi.",
+    "voice": "Olu",
+    "defaultVoice": "Ndabere onye na-eweta",
+    "samplePlaceholder": "Ndewo! Otu a ka olu m dị.",
+    "generate": "Mepụta okwu",
+    "generating": "Na-emepụta…"
   }
 }

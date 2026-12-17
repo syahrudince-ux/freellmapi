@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Gepauzeerd tot {time}",
     "keyPaused": "Gepauzeerd door gratis limieten",
     "groupPaused": "{count} gepauzeerd"
+  },
+  "speech": {
+    "tryHeading": "Probeer het",
+    "tryHint": "Kies een stem, typ een zin en hoor wat /v1/audio/speech teruggeeft.",
+    "voice": "Stem",
+    "defaultVoice": "Standaard van provider",
+    "samplePlaceholder": "Hallo! Zo klink ik.",
+    "generate": "Spraak genereren",
+    "generating": "Bezig met genereren…"
   }
 }

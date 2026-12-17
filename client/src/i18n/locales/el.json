@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Σε παύση έως {time}",
     "keyPaused": "Σε παύση (δωρεάν όρια)",
     "groupPaused": "{count} σε παύση"
+  },
+  "speech": {
+    "tryHeading": "Δοκιμάστε",
+    "tryHint": "Διαλέξτε μια φωνή, γράψτε μια φράση και ακούστε τι επιστρέφει το /v1/audio/speech.",
+    "voice": "Φωνή",
+    "defaultVoice": "Προεπιλογή παρόχου",
+    "samplePlaceholder": "Γεια! Έτσι ακούγομαι.",
+    "generate": "Δημιουργία ομιλίας",
+    "generating": "Δημιουργία…"
   }
 }

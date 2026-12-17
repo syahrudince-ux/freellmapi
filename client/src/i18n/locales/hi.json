@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} तक रुका हुआ",
     "keyPaused": "मुफ्त सीमा के कारण रुका",
     "groupPaused": "{count} रुकी हुई"
+  },
+  "speech": {
+    "tryHeading": "आज़माएँ",
+    "tryHint": "एक आवाज़ चुनें, एक पंक्ति लिखें, और सुनें कि /v1/audio/speech क्या लौटाता है।",
+    "voice": "आवाज़",
+    "defaultVoice": "प्रदाता डिफ़ॉल्ट",
+    "samplePlaceholder": "नमस्ते! मेरी आवाज़ ऐसी है।",
+    "generate": "आवाज़ बनाएँ",
+    "generating": "बना रहे हैं…"
   }
 }

@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "متوقف حتى {time}",
     "keyPaused": "متوقف بسبب الحدود المجانية",
     "groupPaused": "{count} متوقف"
+  },
+  "speech": {
+    "tryHeading": "جرّبه",
+    "tryHint": "اختر صوتًا واكتب جملة واستمع إلى ما يعيده /v1/audio/speech.",
+    "voice": "الصوت",
+    "defaultVoice": "الافتراضي لدى المزوّد",
+    "samplePlaceholder": "مرحبًا! هكذا يبدو صوتي.",
+    "generate": "إنشاء الكلام",
+    "generating": "جارٍ الإنشاء…"
   }
 }

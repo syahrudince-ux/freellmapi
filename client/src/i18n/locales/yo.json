@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Dúró títí {time}",
     "keyPaused": "Dúró nitori opin ọfẹ",
     "groupPaused": "{count} dúró"
+  },
+  "speech": {
+    "tryHeading": "Gbìyànjú",
+    "tryHint": "Yan ohùn kan, tẹ gbólóhùn kan, kí o sì gbọ́ ohun tí /v1/audio/speech dá padà.",
+    "voice": "Ohùn",
+    "defaultVoice": "Àkọ́kọ́ olùpèsè",
+    "samplePlaceholder": "Pẹlẹ o! Báyìí ni ohùn mi ṣe rí.",
+    "generate": "Ṣẹ̀dá ọ̀rọ̀",
+    "generating": "Ń ṣẹ̀dá…"
   }
 }

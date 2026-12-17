@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} gacha pauzada",
     "keyPaused": "Bepul limit sababli pauzada",
     "groupPaused": "{count} ta pauzada"
+  },
+  "speech": {
+    "tryHeading": "Sinab koʻring",
+    "tryHint": "Ovoz tanlang, gap yozing va /v1/audio/speech nima qaytarishini tinglang.",
+    "voice": "Ovoz",
+    "defaultVoice": "Provayder standarti",
+    "samplePlaceholder": "Salom! Mening ovozim shunday.",
+    "generate": "Nutq yaratish",
+    "generating": "Yaratilmoqda…"
   }
 }

@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Pozastavené do {time}",
     "keyPaused": "Pozastavené pre limity",
     "groupPaused": "{count} pozastavené"
+  },
+  "speech": {
+    "tryHeading": "Vyskúšať",
+    "tryHint": "Vyberte hlas, napíšte vetu a vypočujte si, čo vráti /v1/audio/speech.",
+    "voice": "Hlas",
+    "defaultVoice": "Predvolený poskytovateľa",
+    "samplePlaceholder": "Ahoj! Takto znejem.",
+    "generate": "Vytvoriť reč",
+    "generating": "Vytvára sa…"
   }
 }

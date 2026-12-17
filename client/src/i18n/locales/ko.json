@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time}까지 일시 중지",
     "keyPaused": "무료 한도로 일시 중지됨",
     "groupPaused": "{count}개 일시 중지"
+  },
+  "speech": {
+    "tryHeading": "사용해 보기",
+    "tryHint": "목소리를 고르고 문장을 입력해 /v1/audio/speech 결과를 들어 보세요.",
+    "voice": "목소리",
+    "defaultVoice": "공급자 기본값",
+    "samplePlaceholder": "안녕하세요! 제 목소리는 이렇습니다.",
+    "generate": "음성 생성",
+    "generating": "생성 중…"
   }
 }

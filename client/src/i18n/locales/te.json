@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} వరకు ఆగింది",
     "keyPaused": "ఉచిత పరిమితి వల్ల ఆగింది",
     "groupPaused": "{count} ఆగాయి"
+  },
+  "speech": {
+    "tryHeading": "ప్రయత్నించండి",
+    "tryHint": "ఒక స్వరాన్ని ఎంచుకుని, ఒక వాక్యం టైప్ చేసి, /v1/audio/speech ఏమి ఇస్తుందో వినండి.",
+    "voice": "స్వరం",
+    "defaultVoice": "ప్రొవైడర్ డిఫాల్ట్",
+    "samplePlaceholder": "హలో! నా స్వరం ఇలా ఉంటుంది.",
+    "generate": "స్వరం రూపొందించండి",
+    "generating": "రూపొందిస్తోంది…"
   }
 }

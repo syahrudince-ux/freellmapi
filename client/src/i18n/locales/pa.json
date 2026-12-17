@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} ਤੱਕ ਰੁਕੀ",
     "keyPaused": "ਮੁਫ਼ਤ ਸੀਮਾ ਕਾਰਨ ਰੁਕੀ",
     "groupPaused": "{count} ਰੁਕੀਆਂ"
+  },
+  "speech": {
+    "tryHeading": "ਅਜ਼ਮਾਓ",
+    "tryHint": "ਇੱਕ ਆਵਾਜ਼ ਚੁਣੋ, ਇੱਕ ਲਾਈਨ ਲਿਖੋ, ਅਤੇ ਸੁਣੋ ਕਿ /v1/audio/speech ਕੀ ਵਾਪਸ ਕਰਦਾ ਹੈ।",
+    "voice": "ਆਵਾਜ਼",
+    "defaultVoice": "ਪ੍ਰਦਾਤਾ ਡਿਫੌਲਟ",
+    "samplePlaceholder": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੇਰੀ ਆਵਾਜ਼ ਇਸ ਤਰ੍ਹਾਂ ਦੀ ਹੈ।",
+    "generate": "ਆਵਾਜ਼ ਬਣਾਓ",
+    "generating": "ਬਣ ਰਹੀ ਹੈ…"
   }
 }

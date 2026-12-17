@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Tauolla klo {time} asti",
     "keyPaused": "Tauolla kiintiön vuoksi",
     "groupPaused": "{count} tauolla"
+  },
+  "speech": {
+    "tryHeading": "Kokeile",
+    "tryHint": "Valitse ääni, kirjoita lause ja kuuntele, mitä /v1/audio/speech palauttaa.",
+    "voice": "Ääni",
+    "defaultVoice": "Palveluntarjoajan oletus",
+    "samplePlaceholder": "Hei! Tältä minä kuulostan.",
+    "generate": "Luo puhe",
+    "generating": "Luodaan…"
   }
 }
