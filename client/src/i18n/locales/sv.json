@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Pausad till {time}",
     "keyPaused": "Pausad av gratisgränser",
     "groupPaused": "{count} pausade"
+  },
+  "speech": {
+    "tryHeading": "Prova",
+    "tryHint": "Välj en röst, skriv en mening och lyssna på vad /v1/audio/speech returnerar.",
+    "voice": "Röst",
+    "defaultVoice": "Leverantörens standard",
+    "samplePlaceholder": "Hej! Så här låter jag.",
+    "generate": "Skapa tal",
+    "generating": "Skapar…"
   }
 }

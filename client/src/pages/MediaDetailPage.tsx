@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
@@ -9,6 +10,7 @@ import { ModelsTabs } from '@/components/models-tabs'
 import { Switch } from '@/components/ui/switch'
 import { apiBaseUrl, ApiUsageBlock } from '@/components/api-usage'
 import type { MediaModel } from '@/components/media-models'
+import { SpeechTry } from '@/components/speech-try'
 
 // One generative-media model's page: every provider that serves this logical
 // model (failover routes across them), plus a ready-to-run snippet. Mirrors the
@@ -41,7 +43,11 @@ export default function MediaDetailPage({ modality }: { modality: 'image' | 'vid
 
   // A ready-to-run request. `model: "auto"` also works (tries every provider);
   // here we pin the first provider's id as a concrete example.
-  const exampleModel = members[0]?.modelId ?? 'auto'
+  // On a speech model the "Try it" card's voice picker drives the snippet too.
+  const [speechPick, setSpeechPick] = useState<{ voice?: string; model?: string }>({})
+  const onVoiceChange = useCallback((voice: string | undefined, model: string) => setSpeechPick({ voice, model }), [])
+  const exampleModel = (modality === 'audio' && speechPick.model) || (members[0]?.modelId ?? 'auto')
+  const voiceLine = modality === 'audio' && speechPick.voice ? `,\n    "voice": "${speechPick.voice}"` : ''
   const base = apiBaseUrl()
   const key = keyData?.apiKey || 'YOUR_API_KEY'
   const snippet = modality === 'image'
@@ -70,7 +76,7 @@ export default function MediaDetailPage({ modality }: { modality: 'image' | 'vid
   -H "Content-Type: application/json" \\
   -d '{
     "model": "${exampleModel}",
-    "input": "Hello world"
+    "input": "Hello world"${voiceLine}
   }' --output speech.mp3`
 
   return (
@@ -113,6 +119,8 @@ export default function MediaDetailPage({ modality }: { modality: 'image' | 'vid
                 ))}
               </div>
             </div>
+
+            {modality === 'audio' && <SpeechTry members={members} apiKey={keyData?.apiKey} onVoiceChange={onVoiceChange} />}
 
             {/* Ways to use the API */}
             <ApiUsageBlock snippet={snippet} />

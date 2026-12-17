@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Naka-pause hanggang {time}",
     "keyPaused": "Naka-pause dahil sa limitasyon",
     "groupPaused": "{count} naka-pause"
+  },
+  "speech": {
+    "tryHeading": "Subukan",
+    "tryHint": "Pumili ng boses, mag-type ng linya, at pakinggan ang ibinabalik ng /v1/audio/speech.",
+    "voice": "Boses",
+    "defaultVoice": "Default ng provider",
+    "samplePlaceholder": "Kumusta! Ganito ang boses ko.",
+    "generate": "Gumawa ng pananalita",
+    "generating": "Ginagawa…"
   }
 }

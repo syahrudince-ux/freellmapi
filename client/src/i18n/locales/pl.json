@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Wstrzymany do {time}",
     "keyPaused": "Wstrzymany przez limity",
     "groupPaused": "{count} wstrzymane"
+  },
+  "speech": {
+    "tryHeading": "Wypróbuj",
+    "tryHint": "Wybierz głos, wpisz zdanie i posłuchaj, co zwraca /v1/audio/speech.",
+    "voice": "Głos",
+    "defaultVoice": "Domyślny dostawcy",
+    "samplePlaceholder": "Cześć! Tak brzmię.",
+    "generate": "Generuj mowę",
+    "generating": "Generowanie…"
   }
 }

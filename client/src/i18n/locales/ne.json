@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} सम्म रोकिएको",
     "keyPaused": "निःशुल्क सीमाका कारण रोकिएको",
     "groupPaused": "{count} रोकिएका"
+  },
+  "speech": {
+    "tryHeading": "प्रयास गर्नुहोस्",
+    "tryHint": "एउटा आवाज छान्नुहोस्, एउटा वाक्य लेख्नुहोस्, र /v1/audio/speech ले के फर्काउँछ सुन्नुहोस्।",
+    "voice": "आवाज",
+    "defaultVoice": "प्रदायकको पूर्वनिर्धारित",
+    "samplePlaceholder": "नमस्ते! मेरो आवाज यस्तो छ।",
+    "generate": "बोली बनाउनुहोस्",
+    "generating": "बनाउँदै…"
   }
 }

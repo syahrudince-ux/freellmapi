@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "暂停至 {time}",
     "keyPaused": "因免费额度暂停",
     "groupPaused": "{count} 个已暂停"
+  },
+  "speech": {
+    "tryHeading": "试一试",
+    "tryHint": "选择一个声音，输入一句话，听听 /v1/audio/speech 返回的效果。",
+    "voice": "声音",
+    "defaultVoice": "提供商默认",
+    "samplePlaceholder": "你好！这就是我的声音。",
+    "generate": "生成语音",
+    "generating": "正在生成…"
   }
 }

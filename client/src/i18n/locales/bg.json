@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "На пауза до {time}",
     "keyPaused": "На пауза (лимити)",
     "groupPaused": "{count} на пауза"
+  },
+  "speech": {
+    "tryHeading": "Опитайте",
+    "tryHint": "Изберете глас, въведете изречение и чуйте какво връща /v1/audio/speech.",
+    "voice": "Глас",
+    "defaultVoice": "По подразбиране на доставчика",
+    "samplePlaceholder": "Здравейте! Ето как звуча.",
+    "generate": "Генериране на реч",
+    "generating": "Генериране…"
   }
 }

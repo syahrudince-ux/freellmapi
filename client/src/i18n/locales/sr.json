@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Паузирано до {time}",
     "keyPaused": "Паузирано због ограничења",
     "groupPaused": "{count} паузирано"
+  },
+  "speech": {
+    "tryHeading": "Испробај",
+    "tryHint": "Изабери глас, упиши реченицу и послушај шта враћа /v1/audio/speech.",
+    "voice": "Глас",
+    "defaultVoice": "Подразумевано код добављача",
+    "samplePlaceholder": "Здраво! Овако звучим.",
+    "generate": "Генериши говор",
+    "generating": "Генерисање…"
   }
 }

@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "ផ្អាកដល់ម៉ោង {time}",
     "keyPaused": "ផ្អាកដោយកម្រិតឥតគិតថ្លៃ",
     "groupPaused": "ផ្អាក {count}"
+  },
+  "speech": {
+    "tryHeading": "សាកល្បង",
+    "tryHint": "ជ្រើសសំឡេង វាយប្រយោគមួយ ហើយស្ដាប់អ្វីដែល /v1/audio/speech ផ្ដល់មកវិញ។",
+    "voice": "សំឡេង",
+    "defaultVoice": "លំនាំដើមរបស់អ្នកផ្ដល់សេវា",
+    "samplePlaceholder": "សួស្ដី! សំឡេងខ្ញុំបែបនេះ។",
+    "generate": "បង្កើតសំឡេងនិយាយ",
+    "generating": "កំពុងបង្កើត…"
   }
 }

@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "מושהה עד {time}",
     "keyPaused": "מושהה בגלל מגבלות חינמיות",
     "groupPaused": "{count} מושהים"
+  },
+  "speech": {
+    "tryHeading": "נסו",
+    "tryHint": "בחרו קול, הקלידו משפט והאזינו למה ש-/v1/audio/speech מחזיר.",
+    "voice": "קול",
+    "defaultVoice": "ברירת המחדל של הספק",
+    "samplePlaceholder": "שלום! כך אני נשמעת.",
+    "generate": "יצירת דיבור",
+    "generating": "יוצר…"
   }
 }

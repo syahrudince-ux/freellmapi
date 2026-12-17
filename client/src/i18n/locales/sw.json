@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Imesimama hadi {time}",
     "keyPaused": "Imesimama kwa kikomo cha bure",
     "groupPaused": "{count} zimesimama"
+  },
+  "speech": {
+    "tryHeading": "Jaribu",
+    "tryHint": "Chagua sauti, andika sentensi, na usikilize kile /v1/audio/speech inarudisha.",
+    "voice": "Sauti",
+    "defaultVoice": "Chaguo-msingi la mtoa huduma",
+    "samplePlaceholder": "Habari! Hivi ndivyo sauti yangu ilivyo.",
+    "generate": "Tengeneza sauti",
+    "generating": "Inatengeneza…"
   }
 }

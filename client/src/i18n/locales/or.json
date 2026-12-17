@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} ପର୍ଯ୍ୟନ୍ତ ବିରତି",
     "keyPaused": "ମାଗଣା ସୀମା ଯୋଗୁଁ ବିରତି",
     "groupPaused": "{count} ବିରତିରେ"
+  },
+  "speech": {
+    "tryHeading": "ଚେଷ୍ଟା କରନ୍ତୁ",
+    "tryHint": "ଏକ ସ୍ୱର ବାଛନ୍ତୁ, ଏକ ଧାଡ଼ି ଲେଖନ୍ତୁ ଏବଂ /v1/audio/speech କ’ଣ ଫେରାଏ ଶୁଣନ୍ତୁ।",
+    "voice": "ସ୍ୱର",
+    "defaultVoice": "ପ୍ରଦାତାଙ୍କ ଡିଫଲ୍ଟ",
+    "samplePlaceholder": "ନମସ୍କାର! ମୋ ସ୍ୱର ଏମିତି।",
+    "generate": "ସ୍ୱର ତିଆରି କରନ୍ତୁ",
+    "generating": "ତିଆରି ହେଉଛି…"
   }
 }

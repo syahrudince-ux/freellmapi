@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "หยุดชั่วคราวถึง {time}",
     "keyPaused": "หยุดชั่วคราวตามขีดจำกัดฟรี",
     "groupPaused": "หยุดชั่วคราว {count}"
+  },
+  "speech": {
+    "tryHeading": "ลองใช้",
+    "tryHint": "เลือกเสียง พิมพ์ข้อความ แล้วฟังผลจาก /v1/audio/speech",
+    "voice": "เสียง",
+    "defaultVoice": "ค่าเริ่มต้นของผู้ให้บริการ",
+    "samplePlaceholder": "สวัสดี! นี่คือเสียงของฉัน",
+    "generate": "สร้างเสียงพูด",
+    "generating": "กำลังสร้าง…"
   }
 }

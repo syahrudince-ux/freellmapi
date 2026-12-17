@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Pauset til {time}",
     "keyPaused": "Pauset av gratisgrenser",
     "groupPaused": "{count} pauset"
+  },
+  "speech": {
+    "tryHeading": "Prøv",
+    "tryHint": "Velg en stemme, skriv en setning og hør hva /v1/audio/speech returnerer.",
+    "voice": "Stemme",
+    "defaultVoice": "Leverandørens standard",
+    "samplePlaceholder": "Hei! Slik høres jeg ut.",
+    "generate": "Generer tale",
+    "generating": "Genererer…"
   }
 }

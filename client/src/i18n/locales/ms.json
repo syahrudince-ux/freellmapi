@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Dijeda hingga {time}",
     "keyPaused": "Dijeda kerana had percuma",
     "groupPaused": "{count} dijeda"
+  },
+  "speech": {
+    "tryHeading": "Cuba",
+    "tryHint": "Pilih suara, taip satu ayat, dan dengar hasil daripada /v1/audio/speech.",
+    "voice": "Suara",
+    "defaultVoice": "Lalai pembekal",
+    "samplePlaceholder": "Helo! Beginilah bunyi suara saya.",
+    "generate": "Jana pertuturan",
+    "generating": "Menjana…"
   }
 }

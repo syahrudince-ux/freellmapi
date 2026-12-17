@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "{time} পর্যন্ত বিরতিতে",
     "keyPaused": "ফ্রি সীমার কারণে বিরতিতে",
     "groupPaused": "{count}টি বিরতিতে"
+  },
+  "speech": {
+    "tryHeading": "চেষ্টা করুন",
+    "tryHint": "একটি কণ্ঠ বেছে নিন, একটি লাইন লিখুন, এবং /v1/audio/speech কী ফেরত দেয় শুনুন।",
+    "voice": "কণ্ঠ",
+    "defaultVoice": "প্রদানকারীর ডিফল্ট",
+    "samplePlaceholder": "হ্যালো! আমার কণ্ঠ এমন।",
+    "generate": "কথা তৈরি করুন",
+    "generating": "তৈরি হচ্ছে…"
   }
 }

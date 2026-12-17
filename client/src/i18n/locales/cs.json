@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Pozastaveno do {time}",
     "keyPaused": "Pozastaveno kvůli limitům",
     "groupPaused": "{count} pozastaveno"
+  },
+  "speech": {
+    "tryHeading": "Vyzkoušet",
+    "tryHint": "Vyberte hlas, napište větu a poslechněte si, co vrátí /v1/audio/speech.",
+    "voice": "Hlas",
+    "defaultVoice": "Výchozí poskytovatele",
+    "samplePlaceholder": "Ahoj! Takhle zním.",
+    "generate": "Vytvořit řeč",
+    "generating": "Vytváří se…"
   }
 }

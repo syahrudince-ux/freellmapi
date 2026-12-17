@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Tạm dừng đến {time}",
     "keyPaused": "Tạm dừng do giới hạn miễn phí",
     "groupPaused": "{count} tạm dừng"
+  },
+  "speech": {
+    "tryHeading": "Dùng thử",
+    "tryHint": "Chọn một giọng, nhập một câu và nghe kết quả từ /v1/audio/speech.",
+    "voice": "Giọng",
+    "defaultVoice": "Mặc định của nhà cung cấp",
+    "samplePlaceholder": "Xin chào! Giọng tôi nghe như thế này.",
+    "generate": "Tạo giọng nói",
+    "generating": "Đang tạo…"
   }
 }

@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Пауза до {time}",
     "keyPaused": "Пауза через ліміти",
     "groupPaused": "{count} на паузі"
+  },
+  "speech": {
+    "tryHeading": "Спробувати",
+    "tryHint": "Оберіть голос, введіть фразу й послухайте, що поверне /v1/audio/speech.",
+    "voice": "Голос",
+    "defaultVoice": "Типовий у провайдера",
+    "samplePlaceholder": "Привіт! Ось як я звучу.",
+    "generate": "Озвучити",
+    "generating": "Генерація…"
   }
 }

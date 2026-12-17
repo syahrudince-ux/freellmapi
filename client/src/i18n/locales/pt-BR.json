@@ -1514,5 +1514,14 @@
     "keyPausedUntil": "Pausada até {time}",
     "keyPaused": "Pausada por limites gratuitos",
     "groupPaused": "{count} pausadas"
+  },
+  "speech": {
+    "tryHeading": "Experimente",
+    "tryHint": "Escolha uma voz, digite uma frase e ouça o que /v1/audio/speech retorna.",
+    "voice": "Voz",
+    "defaultVoice": "Padrão do provedor",
+    "samplePlaceholder": "Olá! É assim que eu soo.",
+    "generate": "Gerar fala",
+    "generating": "Gerando…"
   }
 }
