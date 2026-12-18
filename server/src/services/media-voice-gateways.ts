@@ -2,6 +2,7 @@ import { proxyFetch, openProviderWebSocket } from '../lib/proxy.js';
 import { parseRetryAfterMs } from '../providers/base.js';
 import { rimePcm, RimeMediaError } from './media-rime.js';
 import type { SpeechParams, TranscriptionParams } from './media.js';
+import { wantsFemaleVoice } from './media-voice-gender.js';
 
 export class VoiceGatewayMediaError extends Error {
   constructor(message: string, readonly status: number, readonly code?: string, readonly retryAfterMs?: number) { super(message); }
@@ -68,8 +69,11 @@ export async function voiceGatewaySpeech(platform: 'typecast' | 'cartesia', mode
   if (!(platform === 'typecast' ? TYPECAST_MODELS : CARTESIA_MODELS).has(model)) throw new VoiceGatewayMediaError('Unknown speech model', 400);
   if (!p.input.trim() || platform === 'typecast' && [...p.input].length > 2000) throw new VoiceGatewayMediaError('Speech input is empty or exceeds the native model input limit', 400);
   if (p.format && p.format !== 'wav') throw new VoiceGatewayMediaError(`${platform} currently supports wav output through this adapter`, 400);
-  const supplied = p.voice?.trim(), useDefault = !supplied || STANDARD_VOICES.has(supplied.toLowerCase());
-  const voice = useDefault ? (platform === 'typecast' ? 'tc_672c5f5ce59fac2a48faeaee' : 'db6b0ed5-d5d3-463d-ae85-518a07d3c2b4') : supplied;
+  const supplied = p.voice?.trim(), female = wantsFemaleVoice(supplied);
+  const useDefault = !supplied || STANDARD_VOICES.has(supplied.toLowerCase());
+  // Female stock voices: Typecast Valkyrie, Cartesia Jacqueline.
+  const voice = female ? (platform === 'typecast' ? 'tc_6045d56d5f9ae03ac175cf73' : '9626c31c-bec5-4cca-baa8-f8ba9e84c8bc')
+    : useDefault ? (platform === 'typecast' ? 'tc_672c5f5ce59fac2a48faeaee' : 'db6b0ed5-d5d3-463d-ae85-518a07d3c2b4') : supplied;
   if (!(platform === 'typecast' ? /^(?:tc|uc)_[a-f0-9]{24}$/i : /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i).test(voice)) {
     throw new VoiceGatewayMediaError(`${platform} requires a native voice ID`, 400);
   }

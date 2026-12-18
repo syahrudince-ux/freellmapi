@@ -1,6 +1,7 @@
 import { proxyFetch, openProviderWebSocket } from '../lib/proxy.js';
 import { parseRetryAfterMs } from '../providers/base.js';
 import type { SpeechParams, TranscriptionParams } from './media.js';
+import { wantsFemaleVoice } from './media-voice-gender.js';
 
 export class RimeMediaError extends Error {
   constructor(message: string, readonly status: number, readonly code?: string, readonly retryAfterMs?: number) { super(message); }
@@ -16,7 +17,8 @@ export async function rimeSpeech(model: string, key: string | null, p: SpeechPar
   if (!url) throw new RimeMediaError('Unknown Rime speech model', 400);
   if (p.format && p.format !== 'wav') throw new RimeMediaError('Rime speech currently supports wav output through this adapter', 400);
   if (!p.input.trim() || p.input.length > 1000) throw new RimeMediaError('Rime speech requires 1–1000 characters per request', 400);
-  const speaker = !p.voice || VOICES.has(p.voice.toLowerCase()) ? (model === 'coda' ? 'celeste' : 'cove') : p.voice;
+  // celeste (Coda) and cove (Mist v3) are both female Rime voices.
+  const speaker = !p.voice || VOICES.has(p.voice.toLowerCase()) || wantsFemaleVoice(p.voice) ? (model === 'coda' ? 'celeste' : 'cove') : p.voice;
   const response = await proxyFetch(url, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(60_000),
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'audio/wav' },

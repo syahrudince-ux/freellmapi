@@ -1,6 +1,7 @@
 import { proxyFetch } from '../lib/proxy.js';
 import { parseRetryAfterMs } from '../providers/base.js';
 import type { SpeechParams } from './media.js';
+import { wantsFemaleVoice } from './media-voice-gender.js';
 
 export class FreeTtsMediaError extends Error {
   constructor(message: string, readonly status: number, readonly code?: string, readonly retryAfterMs?: number) { super(message); }
@@ -57,7 +58,8 @@ export async function freeTtsSpeech(model: string, key: string | null, p: Speech
   if (!p.input.trim() || [...p.input].length > 1000 || /<\/?speak\b/i.test(p.input)) throw new FreeTtsMediaError('FreeTTS requires 1–1000 plain-text characters per request', 400);
   if (p.format && p.format !== 'mp3') throw new FreeTtsMediaError('FreeTTS Free supports mp3 output through this adapter', 400);
   const supplied = p.voice?.trim();
-  const voice = !supplied || OPENAI_VOICES.has(supplied.toLowerCase()) ? 'en-US-JennyNeural' : supplied;
+  // Jenny is female, so the OpenAI names and the female aliases all land here.
+  const voice = !supplied || OPENAI_VOICES.has(supplied.toLowerCase()) || wantsFemaleVoice(supplied) ? 'en-US-JennyNeural' : supplied;
   if (!/^[a-z]{2,3}-[A-Z]{2}-[A-Za-z0-9]+Neural$/.test(voice)) throw new FreeTtsMediaError('FreeTTS requires a native neural voice name', 400);
   const signal = AbortSignal.timeout(60_000), headers = { 'x-api-key': key };
   try {

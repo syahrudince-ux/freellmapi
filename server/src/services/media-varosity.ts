@@ -5,6 +5,7 @@ import { cpuCanRunSharp } from '../lib/image-normalize.js';
 import { parseRetryAfterMs } from '../providers/base.js';
 import { VAROSITY_BASE_URL } from '../providers/varosity.js';
 import type { ImageParams, SpeechParams, VideoParams } from './media.js';
+import { wantsFemaleVoice } from './media-voice-gender.js';
 
 /** Only the ten live-tested routes. All share the account's credits;
  * this is not a promise of free unlimited use or an allowance per model. */
@@ -142,12 +143,15 @@ export async function varositySpeech(model: string, key: string | null, p: Speec
   if (!Object.hasOwn(VOICES, model) && model !== 'lyria-2') throw new VarosityMediaError('Varosity audio model is not a tested route', 400);
   if (p.format && !['mp3', 'wav'].includes(p.format)) throw new VarosityMediaError('Varosity supports MP3/WAV audio through this adapter', 400);
   if (model === 'lyria-2' && p.voice) throw new VarosityMediaError('Varosity Lyria is instrumental music and does not accept a voice', 400);
-  if (model !== 'lyria-2' && p.voice && !OPENAI_VOICES.has(p.voice)) throw new VarosityMediaError('Varosity supports standard speech voices or the native default through this adapter', 400);
+  // openai-tts-1 knows only the original six names: send other female
+  // requests (coral, marin, female) as nova. Other models ignore the voice.
+  const voice = wantsFemaleVoice(p.voice) && !OPENAI_VOICES.has(p.voice!.trim().toLowerCase()) ? 'nova' : p.voice?.trim().toLowerCase();
+  if (model !== 'lyria-2' && voice && !OPENAI_VOICES.has(voice)) throw new VarosityMediaError('Varosity supports standard speech voices or the native default through this adapter', 400);
   const work = session(key, 'audio');
   if (model !== 'lyria-2') {
     const body = await work.json('/v1/tts', {
       voiceModel: model, text: p.input, format: p.format ?? 'mp3',
-      ...(model === 'openai-tts-1' ? { voiceId: p.voice ?? 'alloy' } : {}),
+      ...(model === 'openai-tts-1' ? { voiceId: voice ?? 'alloy' } : {}),
     }, true);
     if (body.modelId !== VOICES[model]) throw new VarosityMediaError('Varosity returned a different or missing voice model identity');
     // Some providers ignore format=mp3 and deliver WAV. Report the actual bytes.
