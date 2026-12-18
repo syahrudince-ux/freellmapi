@@ -40,6 +40,7 @@ import { googleLiveTranscription } from './media-google-live.js';
 import { solariaTranscription } from './media-solaria.js';
 import { FreeTtsMediaError, freeTtsSpeech, isMp3 } from './media-freetts.js';
 import { validWave, VoiceGatewayMediaError, voiceGatewaySpeech, cartesiaTranscription } from './media-voice-gateways.js';
+import { isFemaleVoiceAlias, wantsFemaleVoice } from './media-voice-gender.js';
 import { cpuCanRunSharp } from '../lib/image-normalize.js';
 import { meterCloudflare, type CloudflareNeuronCapError } from './cloudflare-neurons.js';
 
@@ -221,13 +222,14 @@ function siliconFlowVoice(modelId: string, requested?: string): string {
     ? qualifiedNative
     : normalizedVoice(raw);
   const native = name && SILICONFLOW_NATIVE_VOICES.has(name) ? name : undefined;
-  const mapped = name ? SILICONFLOW_OPENAI_VOICE_MAP[name] : undefined;
+  const mapped = name ? SILICONFLOW_OPENAI_VOICE_MAP[name] ?? (isFemaleVoiceAlias(name) ? 'anna' : undefined) : undefined;
   return `${modelId}:${native ?? mapped ?? 'alex'}`;
 }
 
 function pollinationsVoice(requested?: string): string {
   const voice = normalizedVoice(requested);
-  return voice && POLLINATIONS_VOICES.has(voice) ? voice : 'alloy';
+  if (voice && POLLINATIONS_VOICES.has(voice)) return voice;
+  return wantsFemaleVoice(voice) ? 'nova' : 'alloy';
 }
 
 function geminiVoice(requested?: string): string {
@@ -235,7 +237,7 @@ function geminiVoice(requested?: string): string {
   if (!voice) return 'Kore';
   return GEMINI_NATIVE_VOICE_LOOKUP.get(voice)
     ?? GEMINI_OPENAI_VOICE_MAP[voice]
-    ?? 'Kore';
+    ?? 'Kore';         // firm; also the female-alias voice
 }
 
 // Media generations are slower than chat — a cold FLUX/SDXL run can take 30-60s.
@@ -1201,6 +1203,13 @@ async function callVideoProvider(
   }
 }
 
+// Aura-1 defaults to the male `angus`; Aura-2 English already defaults to `luna`.
+const AURA_FEMALE_SPEAKERS: Record<string, string> = {
+  '@cf/deepgram/aura-1': 'asteria',
+  '@cf/deepgram/aura-2-en': 'luna',
+  '@cf/deepgram/aura-2-es': 'celeste',
+};
+
 const REPLICAVOX_SIGNATURE = 'replicavox-signature-v1';
 
 // Personal BYOK only. Never route the key or speech through a configured proxy.
@@ -1260,7 +1269,8 @@ async function callSpeechProvider(
       if (p.format && p.format !== 'wav') throw new MediaError('Groq Orpheus supports wav output through this adapter', 400);
       const standardVoices = new Set(['alloy', 'ash', 'ballad', 'coral', 'echo', 'fable', 'nova', 'onyx', 'sage', 'shimmer', 'verse', 'marin', 'cedar']);
       const supplied = p.voice?.trim().toLowerCase();
-      const voice = !supplied || standardVoices.has(supplied) ? (arabic ? 'fahad' : 'troy') : supplied;
+      const voice = wantsFemaleVoice(supplied) ? (arabic ? 'noura' : 'diana')
+        : !supplied || standardVoices.has(supplied) ? (arabic ? 'fahad' : 'troy') : supplied;
       const voices = arabic ? ['abdullah', 'fahad', 'sultan', 'lulwa', 'noura', 'aisha'] : ['autumn', 'diana', 'hannah', 'austin', 'daniel', 'troy'];
       if (!voices.includes(voice)) throw new MediaError('Unsupported voice for this Groq Orpheus model', 400);
       const r = await mediaFetch('https://api.groq.com/openai/v1/audio/speech', 'groq', 'audio', {
@@ -1368,7 +1378,9 @@ async function callSpeechProvider(
       if (p.format && p.format !== 'wav') throw new MediaError('OVH speech supports wav output through this adapter', 400);
       const r = await mediaFetch(`https://${row.model_id}.endpoints.kepler.ai.cloud.ovh.net/api/v1/tts/text_to_audio`, 'ovh', 'audio', {
         method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: p.input, language_code: selected[0], voice_name: selected[1], encoding: 1, sample_rate_hz: 16000 }),
+        // English is the only OVH endpoint with both a male and a female voice;
+        // the Spanish and Italian endpoints are already female.
+        body: JSON.stringify({ text: p.input, language_code: selected[0], voice_name: row.model_id === 'nvr-tts-en-us' && wantsFemaleVoice(p.voice) ? 'English-US.Female-1' : selected[1], encoding: 1, sample_rate_hz: 16000 }),
       });
       const audio = await boundedMediaBody(r, MAX_SPEECH_BYTES);
       if (audio.length <= 44 || audio.toString('ascii', 0, 4) !== 'RIFF' || audio.toString('ascii', 8, 12) !== 'WAVE') throw new MediaError('OVH returned no recognized WAV audio', 502);
@@ -1377,7 +1389,7 @@ async function callSpeechProvider(
     case 'mistral': {
       if (row.model_id !== 'voxtral-mini-tts-3-0') throw new MediaError('Unknown Mistral speech model', 400);
       if (p.format && p.format !== 'mp3') throw new MediaError('Mistral speech supports mp3 output through this adapter', 400);
-      const voice = !p.voice || ['alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer'].includes(p.voice) ? 'gb_jane_neutral' : p.voice;
+      const voice = !p.voice || wantsFemaleVoice(p.voice) || ['alloy', 'ash', 'ballad', 'echo', 'fable', 'onyx', 'sage', 'verse', 'cedar'].includes(p.voice.toLowerCase()) ? 'gb_jane_neutral' : p.voice;
       const r = await mediaFetch('https://api.mistral.ai/v1/audio/speech', 'mistral', 'audio', {
         method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json', ...bearerAuthHeader(key) },
         body: JSON.stringify({ model: row.model_id, input: p.input, voice_id: voice, response_format: 'mp3' }),
@@ -1395,7 +1407,8 @@ async function callSpeechProvider(
         throw new MediaError('Speechify supports mp3, wav, ogg and aac audio formats', 400);
       }
       const standardVoices = new Set(['alloy', 'ash', 'ballad', 'coral', 'echo', 'fable', 'nova', 'onyx', 'sage', 'shimmer', 'verse', 'marin', 'cedar']);
-      const voice = !p.voice || standardVoices.has(p.voice.toLowerCase()) ? 'alec' : p.voice;
+      const voice = wantsFemaleVoice(p.voice) ? 'carly'
+        : !p.voice || standardVoices.has(p.voice.toLowerCase()) ? 'alec' : p.voice;
       const r = await mediaFetch(`${SPEECHIFY_BASE_URL}/audio/speech`, 'speechify', 'audio', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}`, 'Speechify-Version': SPEECHIFY_VERSION },
@@ -1421,7 +1434,11 @@ async function callSpeechProvider(
         : row.model_id === 'aws-polly' ? 'Joanna'
         : row.model_id === 'azure-neural' ? 'en-US-JennyNeural'
         : row.model_id.startsWith('gemini-') ? 'Kore' : 'alloy';
-      const voice = !p.voice || p.voice === 'alloy' ? defaultVoice : p.voice;
+      const openAiShaped = defaultVoice === 'alloy';
+      // Native defaults of the other models (sara, Joanna, Jenny, Kore) are female.
+      const voice = !p.voice || p.voice === 'alloy' ? defaultVoice
+        : wantsFemaleVoice(p.voice) ? (openAiShaped ? (['nova', 'shimmer'].includes(p.voice.trim().toLowerCase()) ? p.voice.trim().toLowerCase() : 'nova') : defaultVoice)
+        : p.voice;
       const r = await mediaFetch(`${ELECTRONHUB_BASE_URL}/audio/speech`, 'electronhub', 'audio', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...bearerAuthHeader(key) },
@@ -1439,7 +1456,7 @@ async function callSpeechProvider(
       if (!credential.baseUrl) throw new MediaError('custom audio provider is missing base_url', 500);
       const fmt = p.format ?? 'mp3';
       const body: Record<string, unknown> = { model: row.model_id, input: p.input };
-      if (p.voice) body.voice = p.voice;
+      if (p.voice) body.voice = isFemaleVoiceAlias(p.voice) ? 'nova' : p.voice;
       if (p.format) body.response_format = p.format;
       const r = await mediaFetch(`${credential.baseUrl}/audio/speech`, 'custom', 'audio', {
         method: 'POST',
@@ -1462,7 +1479,9 @@ async function callSpeechProvider(
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         // MeloTTS has a language selector, not a voice selector. In particular,
         // OpenAI's default `alloy` must never be sent as `lang`.
-        body: JSON.stringify(aura ? { text: p.input } : { prompt: p.input, lang: 'en' }),
+        body: JSON.stringify(aura
+          ? { text: p.input, ...(wantsFemaleVoice(p.voice) ? { speaker: AURA_FEMALE_SPEAKERS[row.model_id] } : {}) }
+          : { prompt: p.input, lang: 'en' }),
       }), () => speechUsage, capAsMediaError);
       if (aura) {
         const audio = await boundedMediaBody(r, MAX_SPEECH_BYTES);
